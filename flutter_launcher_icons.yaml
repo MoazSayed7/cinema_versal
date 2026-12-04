@@ -1,0 +1,18 @@
+# App icon settings (package: flutter_launcher_icons)
+# After changing the pictures or these settings, run:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true # replace the default Flutter icon
+  ios: true
+  image_path: "assets/icon/app_icon.png" # 1024x1024, navy background
+
+  # Android 8+ "adaptive" icon (the phone can crop it round, square...)
+  adaptive_icon_background: "#0E1117" # same navy as the app
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0 # our picture already has space around the logo
+  # Android 13+ "themed icons" (one-color icon that follows the wallpaper)
+  adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
+
+  # iOS icons must not be transparent
+  remove_alpha_ios: true
+  background_color_ios: "#0E1117"

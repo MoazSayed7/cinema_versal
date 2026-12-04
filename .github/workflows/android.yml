@@ -1,0 +1,84 @@
+# Builds the Android app on every push to main and puts the APK
+# on the GitHub "Releases" page, so it can be downloaded on a phone.
+#
+# Needs one repository secret: TMDB_API_KEY
+# (GitHub repo → Settings → Secrets and variables → Actions → New repository secret)
+
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write # needed to create the release
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # lib/secret.dart is not in git, so we make it from the secret.
+      - name: Create lib/secret.dart
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$TMDB_API_KEY" ]; then
+            echo "::error::Add the TMDB_API_KEY secret in Settings → Secrets and variables → Actions"
+            exit 1
+          fi
+          printf "const String tmdbApiKey = '%s';\n" "$TMDB_API_KEY" > lib/secret.dart
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Check the code
+        run: flutter analyze
+
+      - name: Run the tests
+        run: flutter test
+
+      - name: Build the APK
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Name the APK
+        id: apk
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          NAME="cinema-versal-v${VERSION}-build${{ github.run_number }}.apk"
+          mv build/app/outputs/flutter-apk/app-release.apk "$NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.apk.outputs.version }}-build${{ github.run_number }}
+          name: Cinema Versal v${{ steps.apk.outputs.version }} (build ${{ github.run_number }})
+          body: |
+            Android APK built from ${{ github.sha }}.
+            Download the .apk below on your phone and open it to install
+            (allow "Install unknown apps" if Android asks).
+          files: ${{ steps.apk.outputs.name }}
+          make_latest: true

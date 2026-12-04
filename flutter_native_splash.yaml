@@ -1,0 +1,13 @@
+# Splash screen settings (package: flutter_native_splash)
+# This is the screen the phone shows while the app is starting.
+# After changing the pictures or these settings, run:
+#   dart run flutter_native_splash:create
+flutter_native_splash:
+  # Android 11 and older + iOS
+  color: "#0E1117" # same navy as the app, so there is no white flash
+  image: assets/splash/splash_logo.png # 768x768, transparent
+
+  # Android 12 and newer use their own system splash
+  android_12:
+    color: "#0E1117"
+    image: assets/splash/splash_logo_android12.png # 1152x1152, logo inside a 768px circle
