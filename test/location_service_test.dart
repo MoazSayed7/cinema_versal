@@ -13,6 +13,8 @@ class FakeGps extends GeolocatorPlatform {
   LocationPermission permission = LocationPermission.denied;
   LocationPermission answerToPopup = LocationPermission.whileInUse;
   bool turnOffWhileSearching = false;
+  bool noFreshFix = false; // like iOS "location unknown"
+  Position? lastKnown;
   int popupsShown = 0;
 
   @override
@@ -33,19 +35,27 @@ class FakeGps extends GeolocatorPlatform {
     LocationSettings? locationSettings,
   }) async {
     if (turnOffWhileSearching) throw const LocationServiceDisabledException();
-    return Position(
-      latitude: 30.04,
-      longitude: 31.23,
-      timestamp: DateTime(2026),
-      accuracy: 20,
-      altitude: 0,
-      altitudeAccuracy: 0,
-      heading: 0,
-      headingAccuracy: 0,
-      speed: 0,
-      speedAccuracy: 0,
-    );
+    if (noFreshFix) throw Exception('kCLErrorDomain error 0');
+    return cairo;
   }
+
+  @override
+  Future<Position?> getLastKnownPosition({
+    bool forceLocationManager = false,
+  }) async => lastKnown;
+
+  static final cairo = Position(
+    latitude: 30.04,
+    longitude: 31.23,
+    timestamp: DateTime(2026),
+    accuracy: 20,
+    altitude: 0,
+    altitudeAccuracy: 0,
+    heading: 0,
+    headingAccuracy: 0,
+    speed: 0,
+    speedAccuracy: 0,
+  );
 }
 
 /// Runs getPosition and returns the problem (null = it worked).
@@ -105,6 +115,19 @@ void main() {
     gps.permission = LocationPermission.whileInUse;
     gps.turnOffWhileSearching = true;
     expect(await problemOf(), LocationProblem.gpsOff);
+  });
+
+  test('no fresh fix: uses the last known position', () async {
+    gps.permission = LocationPermission.whileInUse;
+    gps.noFreshFix = true;
+    gps.lastKnown = FakeGps.cairo;
+    expect(await problemOf(), isNull);
+  });
+
+  test('no fresh fix and no last position: failed', () async {
+    gps.permission = LocationPermission.whileInUse;
+    gps.noFreshFix = true;
+    expect(await problemOf(), LocationProblem.failed);
   });
 
   test('booking mode never shows the popup', () async {

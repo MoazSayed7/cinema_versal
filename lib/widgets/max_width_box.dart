@@ -12,6 +12,9 @@ class MaxWidthBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
+      // heightFactor 1 = only as tall as the child. Without it, Center
+      // grows to the whole screen height inside a Scaffold's bottom bar.
+      heightFactor: 1,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: Responsive.maxContentWidth),
         child: child,

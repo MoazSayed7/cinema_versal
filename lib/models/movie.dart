@@ -86,7 +86,6 @@ class Movie {
   /// "8.1", or "New" when nobody has rated it yet.
   String get ratingText => rating == 0 ? 'New' : rating.toStringAsFixed(1);
 
-  /// "2026" from "2026-12-12".
   /// The release day as a date (null if TMDB has no date).
   DateTime? get releaseDay => DateTime.tryParse(releaseDate);
 
@@ -96,6 +95,7 @@ class Movie {
     return day != null && day.isAfter(DateText.today());
   }
 
+  /// "2026" from "2026-12-12".
   String get year => releaseDate.length >= 4 ? releaseDate.substring(0, 4) : '';
 
   /// "Dec 12" from "2026-12-12".

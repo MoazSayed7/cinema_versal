@@ -49,7 +49,11 @@ class ApiService {
   /// Movies coming to cinemas soon.
   static Future<List<Movie>> getUpcoming() async {
     final json = await _get('/movie/upcoming');
-    return _moviesFrom(json);
+    // TMDB's "upcoming" list also has movies that came out a few days ago,
+    // so keep only the ones that are really not out yet, soonest first.
+    final movies = _moviesFrom(json).where((m) => m.isComingSoon).toList();
+    movies.sort((a, b) => a.releaseDate.compareTo(b.releaseDate));
+    return movies;
   }
 
   /// Popular movies of one genre (for the genre tiles on Search).

@@ -56,7 +56,7 @@ class _SearchScreenState extends State<SearchScreen> {
     if (query.isEmpty || !mounted) return;
     setState(() {
       _results = ApiService.searchMovies(query);
-      _resultsTitle = 'Results for "$query"';
+      _resultsTitle = 'Results for “$query”';
     });
   }
 

@@ -74,8 +74,11 @@ class LocationService {
             timeLimit: Duration(seconds: 15),
           ),
         );
-      } on TimeoutException {
-        // no fresh fix in time: use the last position the phone knows
+      } on LocationServiceDisabledException {
+        rethrow;
+      } catch (e) {
+        // no fresh fix (timeout, or iOS says "location unknown"):
+        // use the last position the phone knows
         final last = await Geolocator.getLastKnownPosition();
         if (last != null) return last;
         rethrow;

@@ -4,6 +4,17 @@ A Flutter app to find movies, find the cinemas near you and book your seats.
 
 University project: the app uses an **API**, **GPS** and a **database**.
 
+> **Note on the code style**
+>
+> This is a university assignment, and it is written **on purpose at a beginner
+> level** so it matches what the course teaches: `StatefulWidget` + `setState`,
+> simple classes, services called straight from the screens.
+>
+> It is **not** how I build production apps. In real projects I use Clean
+> Architecture (data / domain / presentation layers), state management with
+> Bloc/Cubit, dependency injection, repositories, proper error handling and
+> a CI/CD pipeline.
+
 ## Features
 
 | Tab | What it does |

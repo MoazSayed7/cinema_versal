@@ -475,4 +475,25 @@ void main() {
       });
     }
   }
+
+  // A bar at the bottom must stay a bar, not cover the whole screen.
+  for (final entry in sizes.entries) {
+    testWidgets('Bottom bars stay small - ${entry.key}', (tester) async {
+      setScreen(tester, entry.value, 1.3);
+      final bars = <Widget>[
+        BookBar(onBook: () {}),
+        BookingBottomBar(
+          seats: const ['A1'],
+          isSaving: false,
+          onConfirm: () {},
+        ),
+      ];
+      for (final bar in bars) {
+        await tester.pumpWidget(wrap(const SizedBox(), bottom: bar));
+        await settle(tester);
+        final height = tester.getSize(find.byWidget(bar)).height;
+        expect(height, lessThan(entry.value.height / 3));
+      }
+    });
+  }
 }

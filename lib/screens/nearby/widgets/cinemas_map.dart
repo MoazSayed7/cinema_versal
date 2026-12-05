@@ -27,6 +27,12 @@ class CinemasMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Zoom so the user and the 3 nearest cinemas are all on the map.
+    final points = [
+      me,
+      for (final cinema in cinemas.take(3)) LatLng(cinema.lat, cinema.lon),
+    ];
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: FlutterMap(
@@ -34,6 +40,13 @@ class CinemasMap extends StatelessWidget {
         options: MapOptions(
           initialCenter: me,
           initialZoom: 13,
+          initialCameraFit: cinemas.isEmpty
+              ? null
+              : CameraFit.coordinates(
+                  coordinates: points,
+                  padding: const EdgeInsets.all(40),
+                  maxZoom: 15,
+                ),
           backgroundColor: AppColors.surface,
         ),
         children: [
