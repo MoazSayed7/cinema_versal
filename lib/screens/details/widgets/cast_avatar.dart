@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/apksim_cache.dart';
 import '../../../models/cast_member.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_text_styles.dart';
@@ -25,7 +26,10 @@ class CastAvatar extends StatelessWidget {
             // cached, like the posters
             foregroundImage: photo == null
                 ? null
-                : CachedNetworkImageProvider(photo),
+                : CachedNetworkImageProvider(
+                    photo,
+                    cacheManager: apksimCacheManager,
+                  ),
             child: Text(
               member.initials,
               style: const TextStyle(
