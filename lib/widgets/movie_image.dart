@@ -39,7 +39,11 @@ class MovieImage extends StatelessWidget {
                 placeholder: (context, url) =>
                     Container(color: AppColors.surface2),
                 // icon if the picture fails
-                errorWidget: (context, url, error) => _placeholder(),
+                errorWidget: (context, url, error) {
+                  debugPrint('IMG FAIL $url -> $error');
+                  return _placeholder();
+                },
+                errorListener: (e) => debugPrint('IMG ERR $e'),
               ),
       ),
     );

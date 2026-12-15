@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:ok_http/ok_http.dart';
@@ -10,7 +11,7 @@ void main() {
   if (const bool.fromEnvironment('APKSIM')) {
     http.runWithClient(() async {
       WidgetsFlutterBinding.ensureInitialized();
-
+      CachedNetworkImage.logLevel = CacheManagerLogLevel.verbose;
       final test =
           http.Client(); // this is OkHttp because we're inside the zone
       try {
