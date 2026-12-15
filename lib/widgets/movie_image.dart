@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/apksim_cache.dart';
 import '../theme/app_colors.dart';
 
 /// Shows a picture from the internet (poster, backdrop, actor photo).
@@ -34,6 +35,7 @@ class MovieImage extends StatelessWidget {
             // so next time it shows instantly (and works offline).
             : CachedNetworkImage(
                 imageUrl: url!,
+                cacheManager: apksimCacheManager, // null on real devices = default behaviour
                 fit: BoxFit.cover,
                 // grey box while loading
                 placeholder: (context, url) =>

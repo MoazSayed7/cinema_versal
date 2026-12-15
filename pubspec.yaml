@@ -46,6 +46,7 @@ dependencies:
   flutter_native_splash: ^2.4.8
   path: ^1.9.1
   ok_http: ^0.1.1
+  flutter_cache_manager: ^3.6.0
 
 dev_dependencies:
   flutter_test:
