@@ -60,14 +60,14 @@ jobs:
         run: flutter test
 
       - name: Build the APK
-        run: flutter build apk --profile --dart-define=APKSIM=true --build-number=${{ github.run_number }}
+        run: flutter build apk --dart-define=APKSIM=true --build-number=${{ github.run_number }}
 
       - name: Name the APK
         id: apk
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           NAME="cinema-versal-v${VERSION}-build${{ github.run_number }}.apk"
-          mv build/app/outputs/flutter-apk/app-profile.apk "$NAME"
+          mv build/app/outputs/flutter-apk/app-release.apk "$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
