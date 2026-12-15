@@ -1,10 +1,34 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/main_shell.dart';
 import 'theme/app_theme.dart';
 import 'theme/responsive.dart';
 
-void main() {
+// Debug only: gives Dart the root certificates itself,
+// because apksim doesn't provide them where Dart looks.
+class _ApksimHttpOverrides extends HttpOverrides {
+  _ApksimHttpOverrides(this.ctx);
+  final SecurityContext ctx;
+
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      super.createHttpClient(ctx);
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  if (kDebugMode) {
+    final pem = await rootBundle.load('assets/certs/cacert.pem');
+    final ctx = SecurityContext(withTrustedRoots: false)
+      ..setTrustedCertificatesBytes(pem.buffer.asUint8List());
+    HttpOverrides.global = _ApksimHttpOverrides(ctx);
+  }
+
   runApp(const CinemaVersalApp());
 }
 
@@ -17,8 +41,6 @@ class CinemaVersalApp extends StatelessWidget {
       title: 'Cinema Versal',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
-      // Respect the phone's text size setting, but not above 1.3x,
-      // so the layout never breaks on any screen.
       builder: (context, child) => MediaQuery.withClampedTextScaling(
         maxScaleFactor: Responsive.maxTextScale,
         child: child!,
