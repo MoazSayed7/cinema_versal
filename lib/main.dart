@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +21,7 @@ class _ApksimHttpOverrides extends HttpOverrides {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (kDebugMode) {
+  if (const bool.fromEnvironment('APKSIM')) {
     final pem = await rootBundle.load('assets/certs/cacert.pem');
     final ctx = SecurityContext(withTrustedRoots: false)
       ..setTrustedCertificatesBytes(pem.buffer.asUint8List());
