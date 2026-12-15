@@ -67,7 +67,7 @@ jobs:
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           NAME="cinema-versal-v${VERSION}-build${{ github.run_number }}.apk"
-          mv build/app/outputs/flutter-apk/app-release.apk "$NAME"
+          mv build/app/outputs/flutter-apk/app-debug.apk "$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
