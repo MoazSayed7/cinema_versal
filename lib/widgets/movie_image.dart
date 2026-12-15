@@ -25,7 +25,7 @@ class MovieImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
+      borderRadius: BorderRadius.circular(kApksim ? 0 : radius),
       child: SizedBox(
         width: width,
         height: height,
