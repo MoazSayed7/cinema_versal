@@ -6,24 +6,24 @@ import 'screens/main_shell.dart';
 import 'theme/app_theme.dart';
 import 'theme/responsive.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
+void main() {
   if (const bool.fromEnvironment('APKSIM')) {
-    final client = OkHttpClient();
+    http.runWithClient(() async {
+      WidgetsFlutterBinding.ensureInitialized();
 
-    // direct test: does the network work through OkHttp?
-    try {
-      final r = await client.get(
-        Uri.https('pub.dev', '/api/packages/ok_http/score'),
-      );
-      debugPrint('APKSIM ok_http test: status ${r.statusCode}');
-    } catch (e) {
-      debugPrint('APKSIM ok_http test FAILED: $e');
-    }
+      final test =
+          http.Client(); // this is OkHttp because we're inside the zone
+      try {
+        final r = await test.get(
+          Uri.https('pub.dev', '/api/packages/ok_http/score'),
+        );
+        debugPrint('APKSIM ok_http test: status ${r.statusCode}');
+      } catch (e) {
+        debugPrint('APKSIM ok_http test FAILED: $e');
+      }
 
-    // any code in the app using package:http goes through OkHttp
-    http.runWithClient(() => runApp(const CinemaVersalApp()), () => client);
+      runApp(const CinemaVersalApp());
+    }, () => OkHttpClient());
     return;
   }
 
